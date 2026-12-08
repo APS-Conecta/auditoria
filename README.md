@@ -13,7 +13,7 @@ Registra en el registro de auditoría de Nextcloud cada escritura que el usuario
 
 - Ofrece una ruta OCS, `POST /ocs/v2.php/apps/auditoria/api/v1/escrituras`, que recibe la herramienta (`tool`) y el identificador del objeto (`objectId`) de una escritura confirmada.
 - Emite por cada escritura el evento `CriticalActionPerformedEvent`, que la aplicación `admin_audit` escribe en `audit.log`: el usuario de la sesión, la herramienta y el identificador del objeto, nunca su contenido.
-- Acepta solo a la ExApp `mcp_connector`, el conector MCP de la suite, autenticada por AppAPI; cualquier otra llamada recibe HTTP 403.
+- Acepta solo a la ExApp `mcp_connector`, el conector MCP de la suite, autenticada por AppAPI en nombre de un usuario. Una llamada sin usuario recibe HTTP 401; la de otra ExApp o la que el usuario hace con su propia contraseña recibe HTTP 403.
 - Rechaza con HTTP 400 la llamada sin herramienta o sin identificador del objeto.
 
 ## Estructura
